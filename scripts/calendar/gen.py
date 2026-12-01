@@ -1,6 +1,6 @@
-import json, datetime, calendar, html
-Y, M = 2026, 11
-TODAY = datetime.date(2026, 11, 20)
+import json, datetime, calendar, html, os
+Y, M = 2026, 12
+TODAY = datetime.date(2026, 12, 1)
 TARGET = 5
 BLOCK = 90  # 70分施術+清掃etc: 次の開始まで90分(3スロット)
 HOLIDAYS = {datetime.date(2026,11,3), datetime.date(2026,11,23)}
@@ -30,8 +30,17 @@ NOTES = {
     29: '9:00〜10:40\n13:00〜18:10',
 }
 
+# 月ごとの設定ファイル(months/YYYY-MM.json)があればそれを使う: {日: {st, rem, note}}
+CFG_PATH = f'months/{Y}-{M:02d}.json'
+CFG = json.load(open(CFG_PATH)) if os.path.exists(CFG_PATH) else None
+if CFG:
+    NOTES = {int(k): v['note'] for k, v in CFG.items() if v.get('note')}
+
 def status(d):
     if d < TODAY: return ('past', None)
+    if CFG:
+        v = CFG[str(d.day)]
+        return (v['st'], v.get('rem'))
     if d.month == 11 and d.day in OVERRIDES: return OVERRIDES[d.day]
     if d < TODAY: return ('past', None)
     slots = json.load(open(f'data/av_{d.isoformat()}.json'))['slots']
@@ -80,7 +89,7 @@ h1{{font-family:'Playfair Display',serif;font-weight:400;font-size:84px;color:#5
 .grid{{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#fff;border:2px solid #E8E8E8;border-radius:12px;overflow:hidden}}
 .dow{{text-align:center;padding:16px 0;font-size:26px;color:#6A6D6B;background:#F1F4F2;font-family:'Playfair Display',serif;letter-spacing:2px}}
 .dow.sun{{color:#C25B5B}}.dow.sat{{color:#4F7FB8}}
-.cell{{min-height:190px;border-top:1px solid #E8E8E8;border-left:1px solid #E8E8E8;padding:8px 4px;text-align:center}}
+.cell{{min-height:160px;border-top:1px solid #E8E8E8;border-left:1px solid #E8E8E8;padding:8px 4px;text-align:center}}
 .cell:nth-child(7n+8){{border-left:none}}
 .cell.blank{{background:#FBFBFA}}
 .top{{display:flex;align-items:center;justify-content:space-between;gap:4px;height:42px;padding:0 4px 0 6px}}
@@ -91,6 +100,7 @@ h1{{font-family:'Playfair Display',serif;font-weight:400;font-size:84px;color:#5
 .cell.pr{{min-height:0;height:84px}}
 .n{{margin-top:14px;font-size:20px;line-height:1.35;font-weight:500;color:#333;letter-spacing:0;white-space:nowrap;text-align:left;padding-left:6px}}
 .c-open{{background:#DCEBDF}} .c-open .lab{{color:#3F6A50}}
+.c-few4{{background:#F6F5DC}} .c-few4 .lab{{color:#6F6A12}}
 .c-few3{{background:#F1F0C9}} .c-few3 .lab{{color:#6F6A12}}
 .c-few2{{background:#FBE2B5}} .c-few2 .lab{{color:#8F5300}}
 .c-few1{{background:#F8C7AE}} .c-few1 .lab{{color:#A6360F}}
