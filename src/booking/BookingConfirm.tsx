@@ -137,15 +137,13 @@ export const BookingConfirm: React.FC<BookingConfirmProps> = ({
       {/* 下部ボタン */}
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t shadow-lg px-4 pt-3 space-y-2"
            style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 32px)' }}>
-        {/* キャンセルポリシー（マッサージのみ） */}
-        {!isTraining && (
-          <div className="rounded-xl px-4 py-3 text-xs leading-relaxed"
-               style={{ background: '#FFF0F0', border: '1px solid #FFAAAA', color: '#C0392B' }}>
-            <p className="font-bold mb-1">{tb.confirm.policyTitle}</p>
-            <p>{tb.confirm.policyFreeBefore}<strong>{tb.confirm.policyFreeStrong}</strong></p>
-            <p>{tb.confirm.policyFullBefore}<strong>{tb.confirm.policyFullStrong}</strong></p>
-          </div>
-        )}
+        {/* キャンセルポリシー（マッサージ・トレーニング共通） */}
+        <div className="rounded-xl px-4 py-3 text-xs leading-relaxed"
+             style={{ background: '#FFF0F0', border: '1px solid #FFAAAA', color: '#C0392B' }}>
+          <p className="font-bold mb-1">{tb.confirm.policyTitle}</p>
+          <p>{tb.confirm.policyFreeBefore}<strong>{tb.confirm.policyFreeStrong}</strong></p>
+          <p>{tb.confirm.policyFullBefore}<strong>{tb.confirm.policyFullStrong}</strong></p>
+        </div>
         <button
           onClick={onConfirm}
           disabled={loading}

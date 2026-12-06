@@ -96,6 +96,13 @@ export const BookingComplete: React.FC<BookingCompleteProps> = ({
             <p>{tb.complete.step2Before}<strong>{tb.complete.step2Strong}</strong>{tb.complete.step2After}</p>
             <p>{tb.complete.step3}</p>
           </div>
+
+          {/* キャンセルポリシー */}
+          <div className="rounded-2xl p-4 text-xs leading-relaxed" style={{ background: '#FFF0F0', border: '1px solid #FFAAAA', color: '#C0392B' }}>
+            <p className="font-bold mb-1">{tb.confirm.policyTitle}</p>
+            <p>{tb.confirm.policyFreeBefore}<strong>{tb.confirm.policyFreeStrong}</strong></p>
+            <p>{tb.confirm.policyFullBefore}<strong>{tb.confirm.policyFullStrong}</strong></p>
+          </div>
         </div>
 
         {/* 下部ボタン */}
