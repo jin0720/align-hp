@@ -65,7 +65,7 @@ export const en: Dict = {
     note1: '* Align is a relaxation salon and does not provide medical treatment (such as anma, massage or shiatsu therapy). Thank you for your understanding.',
     note2: '* Our treatments are for relaxation only. We do not offer any sexual services or related acts whatsoever. Thank you for your understanding.',
     note3: '* All prices include tax.',
-    note4: '* Cancellation fee: free until 11 PM the day before; after that (same-day cancellation), the full amount is charged.',
+    note4: '* Cancellation fee (massage and training): free until 11 PM the day before; for same-day cancellations, the full amount must be paid.',
     note5: '* Payment by cash, PayPay (personal transfer) or bank transfer is accepted.',
   },
 
