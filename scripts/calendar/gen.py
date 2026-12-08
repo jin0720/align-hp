@@ -1,6 +1,6 @@
 import json, datetime, calendar, html, os
 Y, M = 2026, 12
-TODAY = datetime.date(2026, 12, 1)
+TODAY = datetime.date(2026, 12, 8)
 TARGET = 5
 BLOCK = 90  # 70分施術+清掃etc: 次の開始まで90分(3スロット)
 HOLIDAYS = {datetime.date(2026,11,3), datetime.date(2026,11,23)}
@@ -108,7 +108,7 @@ h1{{font-family:'Playfair Display',serif;font-weight:400;font-size:84px;color:#5
 .c-closed{{background:#ECECEC}}
 .cl.f{{color:#B23A48}}
 .cl{{margin-top:14px;text-align:center;font-size:40px;font-weight:700;color:#8A8A8A}}
-.note{{margin-top:44px;text-align:center;color:#6A6D6B;font-size:24px;line-height:1.9}}
+.note{{margin-top:30px;text-align:center;color:#6A6D6B;font-size:24px;line-height:1.75}}
 .upd{{text-align:center;color:#6A6D6B;font-size:24px;margin-top:8px}}
 </style></head><body>
 <h1>{Y} / {M:02d}</h1>
@@ -117,7 +117,7 @@ h1{{font-family:'Playfair Display',serif;font-weight:400;font-size:84px;color:#5
 {''.join(f'<div class="dow{" sun" if i==0 else " sat" if i==6 else ""}">{n}</div>' for i,n in enumerate(["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]))}
 {''.join(cells)}
 </div>
-<div class="note">営業時間 9:00〜最終受付22:00（日曜は最終施術終了18:10）<br>ご予約は公式LINEまたはInstagramのDMから承っております</div>
+<div class="note">営業時間 9:00〜最終受付22:00（日曜は最終施術終了18:10）<br>年内の営業は12/30まで ／ 年始は1/3(日)から営業いたします<br>ご予約は公式LINEまたはInstagramのDMから承っております</div>
 <div class="upd">{TODAY.month}/{TODAY.day} 更新</div>
 </body></html>'''
 open('calendar.html','w').write(page)
