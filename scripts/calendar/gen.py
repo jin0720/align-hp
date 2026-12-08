@@ -40,6 +40,7 @@ def status(d):
     if d < TODAY: return ('past', None)
     if CFG:
         v = CFG[str(d.day)]
+        if v['st'] == 'few' and v['rem'] >= 3: return ('open', None)  # 残り3枠以上は表示しない
         return (v['st'], v.get('rem'))
     if d.month == 11 and d.day in OVERRIDES: return OVERRIDES[d.day]
     if d < TODAY: return ('past', None)
@@ -98,7 +99,7 @@ h1{{font-family:'Playfair Display',serif;font-weight:400;font-size:84px;color:#5
 .today .d{{background:#557A64;color:#fff;border-radius:999px}}
 .lab{{font-size:18px;font-weight:700;white-space:nowrap;letter-spacing:0}}
 .cell.pr{{min-height:0;height:84px}}
-.n{{margin-top:14px;font-size:20px;line-height:1.35;font-weight:500;color:#333;letter-spacing:0;white-space:nowrap;text-align:left;padding-left:6px}}
+.n{{margin-top:14px;font-size:19px;line-height:1.35;font-weight:500;color:#333;letter-spacing:0;white-space:nowrap;text-align:left;padding-left:6px}}
 .c-open{{background:#DCEBDF}} .c-open .lab{{color:#3F6A50}}
 .c-few4{{background:#F6F5DC}} .c-few4 .lab{{color:#6F6A12}}
 .c-few3{{background:#F1F0C9}} .c-few3 .lab{{color:#6F6A12}}
@@ -117,7 +118,7 @@ h1{{font-family:'Playfair Display',serif;font-weight:400;font-size:84px;color:#5
 {''.join(f'<div class="dow{" sun" if i==0 else " sat" if i==6 else ""}">{n}</div>' for i,n in enumerate(["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]))}
 {''.join(cells)}
 </div>
-<div class="note">営業時間 9:00〜最終受付22:00（日曜は最終施術終了18:10）<br>年内の営業は12/30まで ／ 年始は1/3(日)から営業いたします<br>ご予約は公式LINEまたはInstagramのDMから承っております</div>
+<div class="note">営業時間 9:00〜最終受付22:00（0:10施術終了）<br>年内の営業は12/30まで ／ 年始は1/3(日)から営業いたします<br>ご予約は公式LINEまたはInstagramのDMから承っております</div>
 <div class="upd">{TODAY.month}/{TODAY.day} 更新</div>
 </body></html>'''
 open('calendar.html','w').write(page)
