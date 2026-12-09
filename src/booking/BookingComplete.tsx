@@ -178,6 +178,14 @@ export const BookingComplete: React.FC<BookingCompleteProps> = ({
           <p className="font-bold mb-1" style={{ color: ALIGN_GREEN_DARK }}>{tb.complete.visitTitle}</p>
           <p>{tb.complete.visitLines[0]}<br />{tb.complete.visitLines[1]}</p>
         </div>
+
+        {/* キャンセル・変更ポリシー */}
+        <div className="rounded-2xl p-4 text-xs leading-relaxed" style={{ background: '#FFF0F0', border: '1px solid #FFAAAA', color: '#C0392B' }}>
+          <p className="font-bold mb-1">{tb.confirm.policyTitle}</p>
+          <p>{tb.confirm.policyFreeBefore}<strong>{tb.confirm.policyFreeStrong}</strong></p>
+          <p>{tb.confirm.policyFullBefore}<strong>{tb.confirm.policyFullStrong}</strong></p>
+          {tb.confirm.policyChange.map((l: string) => <p key={l} className="mt-1">・{l}</p>)}
+        </div>
       </div>
 
       {/* 下部ボタン */}
