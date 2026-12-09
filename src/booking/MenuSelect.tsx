@@ -193,6 +193,7 @@ export const MenuSelect: React.FC<MenuSelectProps> = ({
               <div className="ml-4 space-y-0.5" style={{ color: '#5A7A6A' }}>
                 <p>{tb.menuSelect.cancelFree}</p>
                 <p>{tb.menuSelect.cancelFull}</p>
+                <p>{tb.menuSelect.changeNote}</p>
               </div>
             </li>
           </ul>

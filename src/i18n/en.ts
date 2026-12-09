@@ -66,6 +66,7 @@ export const en: Dict = {
     note2: '* Our treatments are for relaxation only. We do not offer any sexual services or related acts whatsoever. Thank you for your understanding.',
     note3: '* All prices include tax.',
     note4: '* Cancellation fee (massage and training): free until 11 PM the day before; for same-day cancellations, the full amount must be paid.',
+    note6: '* Same-day time changes are possible only if the slot is available. Shortening the course is not possible. If you arrive late (e.g. due to delays) and the session becomes shorter, the original fee still applies.',
     note5: '* Payment by cash, PayPay (personal transfer) or bank transfer is accepted.',
   },
 

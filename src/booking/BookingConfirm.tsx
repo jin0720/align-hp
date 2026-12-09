@@ -143,6 +143,7 @@ export const BookingConfirm: React.FC<BookingConfirmProps> = ({
           <p className="font-bold mb-1">{tb.confirm.policyTitle}</p>
           <p>{tb.confirm.policyFreeBefore}<strong>{tb.confirm.policyFreeStrong}</strong></p>
           <p>{tb.confirm.policyFullBefore}<strong>{tb.confirm.policyFullStrong}</strong></p>
+          {tb.confirm.policyChange.map((l: string) => <p key={l} className="mt-1">・{l}</p>)}
         </div>
         <button
           onClick={onConfirm}

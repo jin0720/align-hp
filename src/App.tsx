@@ -283,6 +283,7 @@ function App() {
               <p>{t.price.note3}</p>
               <p>{t.price.note4}</p>
               <p>{t.price.note5}</p>
+              <p>{t.price.note6}</p>
             </div>
           </div>
         </div>
